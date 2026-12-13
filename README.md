@@ -5,6 +5,8 @@ Sıfırdan ileri seviyeye kadar **8-bit AVR**, **16-bit RISC (MSP430)**, **32-bi
 Laboratuvar envanterindeki **11 geliştirme kartının** her biri için **4 Başlangıç**, **4 Orta** ve **4 İleri Seviye** olmak üzere toplam **132 özgün donanım/yazılım projesi** hedeflenmektedir.
 
 > 📖 Tüm 132 projenin teknik açıklamaları ve donanım notları için: **[132 Proje Rehberi ve Klasör Şeması](00_docs/proje_semasi_ve_132_proje_rehberi.md)**
+>
+> 🧠 Projelerin teorik altyapısı: **[embedded-systems-101](https://github.com/yigitardakidiman/embedded-systems-101)**. Rehberdeki her projenin altında ilgili 101 notlarının linkleri var. Çalışma döngüsü: *101 notunu tekrar et → projeyi yap → öğrendiğini 101'e geri yaz.*
 
 ---
 

@@ -112,17 +112,19 @@ Laboratuvarda **Dikey (Kart Bazlı) İlerleme Modeli** izlenir. İlk olarak **ES
 > ### 💡 Ortak İlerleme Merdiveni
 > Kart değiştiğinde kavramlar değişmez, yalnızca araçlar değişir. Bu yüzden mikrodenetleyici kartlarında ilk 8 proje aynı merdiveni izler; her kartın **ileri seviye** projeleri ise o kartın kendine özgü donanımını işler.
 >
-> | Seviye | Proje | Kavram |
-> | :-- | :-- | :-- |
-> | 🟢 Başlangıç | **P1** | GPIO çıkış/giriş: blink, pull-up, active-low buton (polling) |
-> | 🟢 Başlangıç | **P2** | Harici kesme (ISR), `volatile` bayrak, buton debounce, 4 buton |
-> | 🟢 Başlangıç | **P3** | Donanım timer'ı: periyodik kesme, prescaler/periyot hesabı, donanımsal PWM |
-> | 🟢 Başlangıç | **P4** | UART konsol + ADC: `printf` ile veri izleme, basit komut ayrıştırma |
-> | 🟡 Orta | **P5** | I2C: adres tarama, OLED + sensör okuma, pull-up |
-> | 🟡 Orta | **P6** | SPI: 8x8 dot matris veya IPS ekran sürme |
-> | 🟡 Orta | **P7** | SG90 servo: 50 Hz PWM, darbe genişliği ↔ açı |
-> | 🟡 Orta | **P8** | Input capture / darbe süresi ölçme: HC-SR04 |
-> | 🔴 İleri | **P9–P12** | Karta özgü: RTOS, DMA, düşük güç, kablosuz, çok çekirdek, güvenlik, **Rover 4x4** robot projeleri |
+> | Seviye | Proje | Kavram | 📖 Teori ([embedded-systems-101](https://github.com/yigitardakidiman/embedded-systems-101)) |
+> | :-- | :-- | :-- | :-- |
+> | 🟢 Başlangıç | **P1** | GPIO çıkış/giriş: blink, pull-up, active-low buton (polling) | [03](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/03_elektriksel_sinyaller.md) · [06](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/06_gelistirme_ortamlari.md) · [07](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/07_mikrodenetleyici_mimarisi.md) |
+> | 🟢 Başlangıç | **P2** | Harici kesme (ISR), `volatile` bayrak, buton debounce, 4 buton | [10](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/10_interrupt_kesme.md) · [03](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/03_elektriksel_sinyaller.md) · [05](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/05_algoritma_kurma.md) |
+> | 🟢 Başlangıç | **P3** | Donanım timer'ı: periyodik kesme, prescaler/periyot hesabı, donanımsal PWM | [11](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/11_timer_ve_zamanlama.md) · [03](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/03_elektriksel_sinyaller.md) |
+> | 🟢 Başlangıç | **P4** | UART konsol + ADC: `printf` ile veri izleme, basit komut ayrıştırma | [08](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/08_haberlesme_protokolleri.md) · [04](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/04_programlama_temelleri.md) · *ADC: planlı* |
+> | 🟡 Orta | **P5** | I2C: adres tarama, OLED + sensör okuma, pull-up | [08](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/08_haberlesme_protokolleri.md) · [09](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/09_pointer_ve_struct.md) · [12](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/12_debug_ve_datasheet.md) |
+> | 🟡 Orta | **P6** | SPI: 8x8 dot matris veya IPS ekran sürme | [08](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/08_haberlesme_protokolleri.md) · [01](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/01_bit_byte_sayi_sistemleri.md) · [12](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/12_debug_ve_datasheet.md) |
+> | 🟡 Orta | **P7** | SG90 servo: 50 Hz PWM, darbe genişliği ↔ açı | [03](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/03_elektriksel_sinyaller.md) · [11](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/11_timer_ve_zamanlama.md) |
+> | 🟡 Orta | **P8** | Input capture / darbe süresi ölçme: HC-SR04 | [03](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/03_elektriksel_sinyaller.md) · [10](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/10_interrupt_kesme.md) · [11](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/11_timer_ve_zamanlama.md) |
+> | 🔴 İleri | **P9–P12** | Karta özgü: RTOS, DMA, düşük güç, kablosuz, çok çekirdek, güvenlik, **Rover 4x4** robot projeleri | Proje bazlı (aşağıda) |
+>
+> **Çalışma döngüsü:** İlgili 101 notunu tekrar et → projeyi yap → öğrendiğini 101 notunun "🔧 Uygulamada" bölümüne geri yaz. Tam eşleştirme tablosu: [101 README → Uygulama Köprüsü](https://github.com/yigitardakidiman/embedded-systems-101#-uygulama-köprüsü-embedded-systems-lab).
 >
 > Embedded Linux (`10`) ve FPGA (`11`) kartları aynı kavramları kendi dünyalarının araçlarıyla işler.
 
@@ -135,32 +137,44 @@ Laboratuvarda **Dikey (Kart Bazlı) İlerleme Modeli** izlenir. İlk olarak **ES
 #### 🟢 Başlangıç (`01_beginner/`)
 1. **`01_gpio_blink_and_button`** — **Harici LED Blink ve Buton Okuma** (`LED`, `220Ω`, `Buton`)
    - *Kavram:* `gpio_config_t` ile çıkış/giriş ayarı, dahili pull-up ve active-low buton, polling ile LED kontrolü, `vTaskDelay` ve Task Watchdog.
+   - *📖 101:* [03 Sinyaller](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/03_elektriksel_sinyaller.md) · [06 Ortamlar](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/06_gelistirme_ortamlari.md) · [07 MCU](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/07_mikrodenetleyici_mimarisi.md) · [09 Struct](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/09_pointer_ve_struct.md) · *Temel elektronik: planlı*
 2. **`02_gpio_interrupt_debounce`** — **Buton Kesmesi ve Debounce ile 4 Modlu LED Paneli** (`4x Buton`, `4x LED`)
    - *Kavram:* `gpio_install_isr_service` + `gpio_isr_handler_add`, `IRAM_ATTR` ISR, ISR'den görev'e `volatile` bayrak veya `xQueueSendFromISR`, zaman tabanlı yazılım debounce.
+   - *📖 101:* [10 Interrupt](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/10_interrupt_kesme.md) · [03 Kenarlar](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/03_elektriksel_sinyaller.md) · [05 Algoritma](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/05_algoritma_kurma.md)
 3. **`03_gptimer_ledc_breathe`** — **Donanım Timer Kesmesi ve LEDC PWM ile Nefes Alan LED** (`LED`)
    - *Kavram:* `gptimer` ile çözünürlük/alarm (prescaler/periyot) hesabı, periyodik timer kesmesi, LEDC ile duty çözünürlüğü; `delay` kullanmadan bloklamayan zamanlama.
+   - *📖 101:* [11 Timer](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/11_timer_ve_zamanlama.md) · [03 PWM](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/03_elektriksel_sinyaller.md) · [07 AF](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/07_mikrodenetleyici_mimarisi.md)
 4. **`04_uart_console_adc_meter`** — **UART Komut Konsolu ve ADC Ses Seviyesi Ölçer** (`MAX4466`, `LED`)
    - *Kavram:* `uart_driver_install` ile UART0 üzerinden satır okuma ve `led on`, `adc?` gibi basit komutları ayrıştırma; `adc_oneshot` + kalibrasyon ile mV okuma.
+   - *📖 101:* [08 UART](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/08_haberlesme_protokolleri.md) · [04 Diziler](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/04_programlama_temelleri.md) · *ADC: planlı*
 
 #### 🟡 Orta (`02_intermediate/`)
 5. **`05_i2c_scan_bmp280_oled`** — **I2C Tarayıcı ve OLED'li Barometre** (`GY-BMP280`, `0.91" OLED`)
    - *Kavram:* `i2c_master` sürücüsü, hattı tarayıp adresleri listeleme, iki cihazı aynı hatta paylaşma, BMP280 kalibrasyon katsayılarıyla sıcaklık/basınç hesabı.
+   - *📖 101:* [08 I2C](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/08_haberlesme_protokolleri.md) · [09 Struct](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/09_pointer_ve_struct.md) · [12 Datasheet](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/12_debug_ve_datasheet.md)
 6. **`06_spi_max7219_dot_matrix`** — **SPI ile 8x8 Dot Matris Kayan Yazı** (`8x8 Dot Matris`, `4x Buton`)
    - *Kavram:* `spi_master` ile register adres + veri çerçevesi, MAX7219 başlatma dizisi, bit maskeleme ile font tablosundan sütun verisi üretme, butonla hız/yön değiştirme.
+   - *📖 101:* [08 SPI](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/08_haberlesme_protokolleri.md) · [01 Bit İşlemleri](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/01_bit_byte_sayi_sistemleri.md) · [12 Register](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/12_debug_ve_datasheet.md)
 7. **`07_ledc_servo_angle_control`** — **LEDC ile SG90 Servo Açı Kontrolü** (`SG90`, `HW-131`, `2x Buton`)
    - *Kavram:* 50 Hz PWM ve 0.5–2.5 ms darbe genişliğinin duty değerine çevrilmesi, butonla adım adım açı değiştirme, servonun ayrı güç kaynağından beslenmesi.
+   - *📖 101:* [03 Darbe](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/03_elektriksel_sinyaller.md) · [11 PWM](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/11_timer_ve_zamanlama.md)
 8. **`08_hcsr04_distance_matrix_bar`** — **HC-SR04 Mesafe Ölçümü ve Matris Bar Göstergesi** (`HC-SR04`, `8x8 Dot Matris`, `1kΩ` bölücü)
    - *Kavram:* 10 µs tetik darbesi, Echo süresini GPIO kesmesi + `esp_timer_get_time()` ile mikrosaniye hassasiyetinde ölçme, gerilim bölücü, mesafeyi matriste çubuk olarak gösterme.
+   - *📖 101:* [03 Darbe](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/03_elektriksel_sinyaller.md) · [10 Kesme](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/10_interrupt_kesme.md) · [11 Süre/Taşma](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/11_timer_ve_zamanlama.md)
 
 #### 🔴 İleri (`03_advanced/`)
 9. **`09_freertos_queue_sensor_hub`** — **FreeRTOS Görev Mimarisi ile Sensör Merkezi** (`MPU6050`, `GY-BMP280`, `0.91" OLED`)
    - *Kavram:* Sensör okuma, işleme ve ekran için ayrı görevler, `xQueue` ile veri aktarımı, I2C hattını `mutex` ile koruma, görev öncelikleri ve stack boyutu ölçümü (`uxTaskGetStackHighWaterMark`).
+   - *📖 101:* [10 Kritik Bölge](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/10_interrupt_kesme.md) · [09 Struct](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/09_pointer_ve_struct.md) · *RTOS: planlı*
 10. **`10_rover_motor_drive_basics`** — **Rover Sürüş Temelleri: PWM + Yön ile Tank Sürüşü** (`Rover 4x4`, `Motor Sürücüsü`, `4x Buton`)
     - *Kavram:* Sürücünün H-köprü mantığı (IN1/IN2 + EN), LEDC ile sol/sağ hız, hızlanma rampası ile akım darbesini azaltma, 9V pil / 6V motor için duty sınırı, motor ve lojik beslemesini ayırma.
+    - *📖 101:* [02 Lojik](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/02_lojik_kapilar.md) · [11 PWM](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/11_timer_ve_zamanlama.md) · *Motor/H-köprü/güç: planlı*
 11. **`11_wifi_rover_teleop_dashboard`** — **Wi-Fi ile Uzaktan Kumandalı Rover ve Canlı Telemetri** (`Rover 4x4`, `Motor Sürücüsü`, `MPU6050`, `HC-SR04`)
     - *Kavram:* `esp_wifi` + `esp_http_server` (veya WebSocket) ile tarayıcıdan sürüş, JSON telemetri (mesafe, eğim), bağlantı koparsa motorları durduran güvenlik zaman aşımı (failsafe).
+    - *📖 101:* [05 Failsafe Akışı](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/05_algoritma_kurma.md) · [04 C](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/04_programlama_temelleri.md)
 12. **`12_autonomous_obstacle_avoider`** — **Servo Taramalı Otonom Engelden Kaçan Rover** (`Rover 4x4`, `SG90`, `HC-SR04`, `MPU6050`, `0.91" OLED`)
     - *Kavram:* Durum makinesi (ileri → engel → tara → dön), SG90 üzerindeki HC-SR04 ile sol/sağ tarama, jiroskop yaw ile kontrollü dönüş, FreeRTOS görevleri ile sensör/karar/motor ayrımı.
+    - *📖 101:* [05 Durum Makinesi](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/05_algoritma_kurma.md) · [10](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/10_interrupt_kesme.md) · [11](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/11_timer_ve_zamanlama.md) · *RTOS: planlı*
 
 ---
 

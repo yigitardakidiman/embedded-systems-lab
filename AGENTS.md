@@ -66,6 +66,12 @@ Bir proje kodlanıp, devresi test edilip başarıyla tamamlandığında Agent a�
 2. **Rehber Doküman [`00_docs/proje_semasi_ve_132_proje_rehberi.md`](file:///c:/Users/PC/Desktop/kidiman/embedded-systems-lab/00_docs/proje_semasi_ve_132_proje_rehberi.md):**
    - Bölüm 2'deki İlerleme Matrisinde ilgili kartın projesini `✅` yapar.
    - İlgili kartın altındaki proje başlığını `**[TAMAMLANDI ✅]**` olarak günceller.
+3. **101 Köprüsü ([embedded-systems-101](https://github.com/yigitardakidiman/embedded-systems-101)):**
+   - Projenin rehberdeki `📖 101:` satırında listelenen her notun sonundaki `🔧 Uygulamada` bölümünde, ilgili satıra tamamlanan proje klasörünün GitHub linkini ekler.
+   - Projede ortaya çıkan ve 101 notunda olmayan bir bilgi (gerçek ölçüm, karşılaşılan hata, datasheet ayrıntısı) varsa bunu ilgili 101 notuna kısa bir alt başlık olarak ekler.
+   - 101 deposu ayrı bir git deposudur; değişiklikler orada kendi commit kurallarıyla (`docs(topic-XX): ...`) ayrıca commit edilir.
+
+> **Proje başlamadan önce:** Agent, rehberdeki `📖 101:` satırındaki notları kullanıcıya hatırlatır. `*planlı*` işaretli bir teori notu henüz yazılmamışsa, projeye başlamadan önce o notun 101'de yazılmasını önerir.
 
 ---
 
