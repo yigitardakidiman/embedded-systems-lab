@@ -4,23 +4,25 @@ Sıfırdan ileri seviyeye kadar **8-bit AVR**, **16-bit RISC (MSP430)**, **32-bi
 
 Laboratuvar envanterindeki **11 geliştirme kartının** her biri için **4 Başlangıç**, **4 Orta** ve **4 İleri Seviye** olmak üzere toplam **132 özgün donanım/yazılım projesi** hedeflenmektedir.
 
-> 📖 Tüm 132 projenin detaylı teknik açıklamaları ve donanım notları için: **[132 Proje Rehberi ve Klasör Şeması](00_docs/proje_semasi_ve_132_proje_rehberi.md)**
+> 📖 Tüm 132 projenin teknik açıklamaları ve donanım notları için: **[132 Proje Rehberi ve Klasör Şeması](00_docs/proje_semasi_ve_132_proje_rehberi.md)**
 
 ---
 
 ## 📊 Proje İlerleme Matrisi
 
-> 💡 **Başlangıç Seviyesi (P1..P4) Pedagojik Yapısı:**
-> - **P1:** Dijital Giriş/Çıkış (GPIO Blink & Buton Okuma)
-> - **P2:** Analog Çıkış / PWM (LED Parlaklık & Nefes Alma Efekti)
-> - **P3:** Analog Giriş / ADC (Potansiyometre veya Tek Sensör Okuma)
-> - **P4:** Temel İletişim & Ekran (I2C ve 0.91" OLED Göstergesi)
+> 💡 **Ortak İlerleme Merdiveni (P1..P8):**
+> - **P1:** GPIO (Blink & buton okuma)
+> - **P2:** Harici kesme, `volatile` bayrak ve debounce
+> - **P3:** Donanım timer'ı ve PWM
+> - **P4:** UART konsol + ADC
+> - **P5:** I2C (OLED + sensör) · **P6:** SPI (8x8 matris / IPS) · **P7:** SG90 servo · **P8:** HC-SR04 darbe ölçümü
+> - **P9..P12:** Karta özgü ileri konular ve Rover 4x4 robot projeleri
 
-Laboratuvarda **Dikey (Kart Bazlı) İlerleme Modeli** izlenmektedir. İlk olarak **ESP-WROOM-32** platformunda yerel ESP-IDF ile `P1..P12` projeleri sırasıyla tamamlanacak, ardından sıradaki karta geçilecektir. Tamamlanan projelerin üzerindeki ✅ işaretine tıklayarak ilgili proje klasörüne gidebilirsiniz:
+Laboratuvarda **Dikey (Kart Bazlı) İlerleme Modeli** izlenmektedir. İlk olarak **ESP-WROOM-32** platformunda ESP-IDF ile `P1..P12` projeleri sırasıyla tamamlanacak, ardından sıradaki karta geçilecektir. Tamamlanan projelerin üzerindeki ✅ işaretine tıklayarak ilgili proje klasörüne gidebilirsiniz:
 
-| # | Geliştirme Kartı | Mimari / Çekirdek | P1 (Blink) | P2 | P3 | P4 | P5 | P6 | P7 | P8 | P9 | P10 | P11 | P12 |
+| # | Geliştirme Kartı | Mimari / Çekirdek | P1 | P2 | P3 | P4 | P5 | P6 | P7 | P8 | P9 | P10 | P11 | P12 |
 | :-: | :--- | :--- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-| **01** | **ESP-WROOM-32** | Dual Xtensa LX6 (240 MHz, Wi-Fi/BLE) | [✅](01_ESP_WROOM_32/01_beginner/01_led_blink_and_boot_button/) | [✅](01_ESP_WROOM_32/01_beginner/02_capacitive_touch_led_bar/) | [✅](01_ESP_WROOM_32/01_beginner/03_ledc_pwm_breathe_led/) | [✅](01_ESP_WROOM_32/01_beginner/04_i2c_oled_display/) | [✅](01_ESP_WROOM_32/02_intermediate/05_i2c_bmp280_oled_thermometer/) | [✅](01_ESP_WROOM_32/02_intermediate/06_touch_led_oled_monitor/) | [✅](01_ESP_WROOM_32/02_intermediate/07_adc_microphone_vu_meter/) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| **01** | **ESP-WROOM-32** | Dual Xtensa LX6 (240 MHz, Wi-Fi/BLE) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | **02** | **Raspberry Pi Pico 2 W** | RP2350 (Dual Cortex-M33 / RISC-V + PIO) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | **03** | **CRIUS ALL IN ONE PRO** | 8-Bit AVR ATmega2560 (Flight Controller) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | **04** | **TI MSP-EXP430G2** | 16-Bit Ultra-Low-Power RISC (512B RAM) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -38,16 +40,19 @@ Laboratuvarda **Dikey (Kart Bazlı) İlerleme Modeli** izlenmektedir. İlk olara
 
 | Kategori | Donanım ve Modüller |
 | :--- | :--- |
-| **Ekranlar** | `0.96" 80x160 RGB IPS Ekran` (SPI), `0.91" 128x32 OLED Ekran` (I2C) |
+| **Ekranlar** | `0.96" 80x160 RGB IPS Ekran` (SPI), `0.91" 128x32 OLED Ekran` (I2C), `8x8 Dot Matris` (SPI – MAX7219) |
 | **Hareket & Mesafe** | `Pololu AltIMU-10 v5` (10-DOF IMU), `MPU6050` (6-DOF IMU), `HC-SR04` (Ultrasonik Mesafe) |
-| **Çevresel Sensörler** | `MLX90614 V1.0` (IR Termometre), `GY-BMP280` (Basınç/Sıcaklık), `BMP180` (Basınç/Sıcaklık), `DHT11` (Sıcaklık/Nem) |
-| **Ses & Görüntü** | `MAX4466` (Kazançlı Mikrofon Amfisi), `Mikrofon Modülü` (Analog/Dijital Eşikli), `RPi Camera Multiplexer` |
-| **Güç & Sürücüler** | `Motor Sürücüsü`, `HW-070` (PWM Kontrolcü), `HW-131` (3.3V/5V Breadboard Güç), `LiPo Şarj Entegresi` |
-| **Pasif Bileşenler** | `1x Breadboard`, `40x LED` (Kırmızı, Mavi, Sarı, Yeşil), `70x Direnç` (`220Ω`, `330Ω`, `1kΩ`, `10kΩ`, `100kΩ`, `1MΩ`) |
+| **Çevresel Sensörler** | `MLX90614 V1.0` (IR Termometre), `GY-BMP280` (Basınç/Sıcaklık), `BMP180` (Basınç/Sıcaklık) |
+| **Ses & Görüntü** | `MAX4466` (Kazançlı Mikrofon Amfisi), `RPi Camera Multiplexer` |
+| **Güç & Aktüatör** | `SG90 Servo Motor`, `Motor Sürücüsü`, `HW-070` (PWM Kontrolcü), `HW-131` (3.3V/5V Breadboard Güç), `LiPo Şarj Entegresi` |
+| **Robot Platformu** | `Rover 4x4 Arazi Gövde Seti` (4x 6V 250 RPM redüktörlü DC motor, 60 mm tekerlek, ultrasonik braket, 6xAA pil yuvası) |
+| **Pasif & Giriş** | `2x Breadboard`, `4x Buton`, `40x LED` (Kırmızı, Mavi, Sarı, Yeşil), `60x Direnç` (`220Ω`, `330Ω`, `1kΩ`, `10kΩ`, `100kΩ`, `1MΩ`) |
 
 ---
 
 ## 📂 Klasör Yapısı
+
+Yalnızca üzerinde çalışılan kartın klasörü açılır (`AGENTS.md` kural 6); diğerleri sırası geldiğinde eklenir.
 
 ```text
 embedded-systems-lab/
@@ -65,5 +70,4 @@ embedded-systems-lab/
 └── 11_Tang_Nano_9K_FPGA/              # Tang Nano 9K FPGA (Verilog) projeleri
 ```
 
-Her proje klasörü kendi içinde standart olarak `README.md` (devre şeması ve pin tablosu), `src/` (kaynak kodlar) ve `media/` (uygulama fotoğrafları/videoları) dizinlerini barındırır.
-
+Her proje klasörü `CMakeLists.txt`, `main/` (kaynak kod), `media/` (fotoğraf/video) ve proje bitince doldurulan `README.md` içerir. Ayrıntılar `AGENTS.md` bölüm 4'te.

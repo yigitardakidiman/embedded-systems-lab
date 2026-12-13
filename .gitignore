@@ -102,3 +102,8 @@ Desktop.ini
 hobby_projects/
 archive_legacy_arduino/
 
+
+# -----------------------------------------------------------------------------
+# 8. Office Kilit Dosyaları (Excel açıkken oluşan geçici dosyalar)
+# -----------------------------------------------------------------------------
+~$*
