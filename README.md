@@ -8,6 +8,8 @@ Laboratuvar envanterindeki **11 geliştirme kartının** her biri için **4 Baş
 >
 > 🧠 Projelerin teorik altyapısı: **[embedded-systems-101](https://github.com/yigitardakidiman/embedded-systems-101)**. Rehberdeki her projenin altında ilgili 101 notlarının linkleri var. Çalışma döngüsü: *101 notunu tekrar et → projeyi yap → öğrendiğini 101'e geri yaz.*
 
+> 🤖 Neden kodu agent değil öğrenci yazıyor? → **[Yapay Zeka Devrinde Gömülü Kodu Kendin Yazmak](00_docs/yapay_zeka_devrinde_gomulu_kod.md)**
+
 ---
 
 ## 📊 Proje İlerleme Matrisi

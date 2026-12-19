@@ -8,6 +8,8 @@ Bu dosya, bu repoda çalışan tüm yapay zeka asistanları (Agent) için bağla
 
 Kullanıcı gömülü sistemleri uygulamalı olarak öğrenmektedir. Kodun tamamının agent tarafından yazılması öğrenme sürecini engeller.
 
+> Gerekçe: [00_docs/yapay_zeka_devrinde_gomulu_kod.md](00_docs/yapay_zeka_devrinde_gomulu_kod.md)
+
 ### ⛔ KESİNLİKLE YASAK OLANLAR:
 1. **İç mantığı ve algoritmaları doğrudan yazmak yasaktır:** `loop()`/`while(1)` içi, `for`/`while` döngüleri, matematiksel hesaplamalar ve lojik algoritmalar asla kullanıcı istemeden doldurulmayacaktır.
 2. **Kullanıcının yerine kodu tamamlayıp yüklemek yasaktır.**
