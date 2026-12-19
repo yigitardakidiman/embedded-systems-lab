@@ -60,7 +60,7 @@ Laboratuvarda **Dikey (Kart Bazlı) İlerleme Modeli** izlenir. İlk olarak **ES
 
 | # | Geliştirme Kartı | P1 | P2 | P3 | P4 | P5 | P6 | P7 | P8 | P9 | P10 | P11 | P12 |
 | :-: | :--- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-| **01** | **ESP-WROOM-32** | [✅](../01_ESP_WROOM_32/01_beginner/01_gpio_blink_and_button/) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| **01** | **ESP-WROOM-32** | [✅](../01_ESP_WROOM_32/01_beginner/01_gpio_blink_and_button/) | [✅](../01_ESP_WROOM_32/01_beginner/02_gpio_interrupt_debounce/) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | **02** | **Raspberry Pi Pico 2 W** | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | **03** | **CRIUS ALL IN ONE PRO** | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | **04** | **TI MSP-EXP430G2** | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -138,7 +138,7 @@ Laboratuvarda **Dikey (Kart Bazlı) İlerleme Modeli** izlenir. İlk olarak **ES
 1. **`01_gpio_blink_and_button`** — **Harici LED Blink ve Buton Okuma** **[TAMAMLANDI ✅](../01_ESP_WROOM_32/01_beginner/01_gpio_blink_and_button/)** (`LED`, `220Ω`, `Buton`)
    - *Kavram:* `gpio_config_t` ile çıkış/giriş ayarı, dahili pull-up ve active-low buton, polling ile LED kontrolü, `vTaskDelay` ve Task Watchdog.
    - *📖 101:* [04 Sinyaller](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/04_elektriksel_sinyaller.md) · [07 Ortamlar](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/07_gelistirme_ortamlari.md) · [08 MCU](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/08_mikrodenetleyici_mimarisi.md) · [09 Struct](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/09_pointer_ve_struct.md) · [03 Temel Elektronik](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/03_temel_elektronik.md)
-2. **`02_gpio_interrupt_debounce`** — **Buton Kesmesi ve Debounce ile 4 Modlu LED Paneli** (`4x Buton`, `4x LED`)
+2. **`02_gpio_interrupt_debounce`** — **Buton Kesmesi ve Debounce ile 4 Modlu LED Paneli** **[TAMAMLANDI ✅](../01_ESP_WROOM_32/01_beginner/02_gpio_interrupt_debounce/)** (`4x Buton`, `4x LED`)
    - *Kavram:* `gpio_install_isr_service` + `gpio_isr_handler_add`, `IRAM_ATTR` ISR, ISR'den görev'e `volatile` bayrak veya `xQueueSendFromISR`, zaman tabanlı yazılım debounce.
    - *📖 101:* [10 Interrupt](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/10_interrupt_kesme.md) · [04 Kenarlar](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/04_elektriksel_sinyaller.md) · [06 Algoritma](https://github.com/yigitardakidiman/embedded-systems-101/blob/main/notes/06_algoritma_kurma.md)
 3. **`03_gptimer_ledc_breathe`** — **Donanım Timer Kesmesi ve LEDC PWM ile Nefes Alan LED** (`LED`)
