@@ -1,30 +1,34 @@
-# 🛠️ Embedded Systems Lab 
+# 🛠️ Embedded Systems Lab
 
-Sıfırdan ileri seviyeye kadar **8-bit AVR**, **16-bit RISC (MSP430)**, **32-bit ARM Cortex-M (M0+/M4F/M33/M7)**, **Xtensa LX6**, **RISC-V (Hazard3)**, **Gömülü Linux** ve **FPGA (Verilog)** mimarilerini kapsayan uygulamalı gömülü sistemler laboratuvarı ve proje portföyü.
+**English** · [Türkçe](README.tr.md)
 
-Laboratuvar envanterindeki **11 geliştirme kartının** her biri için **4 Başlangıç**, **4 Orta** ve **4 İleri Seviye** olmak üzere toplam **132 özgün donanım/yazılım projesi** hedeflenmektedir.
+A hands-on embedded systems lab and project portfolio that goes from beginner to advanced level across **8-bit AVR**, **16-bit RISC (MSP430)**, **32-bit ARM Cortex-M (M0+/M4F/M33/M7)**, **Xtensa LX6**, **RISC-V (Hazard3)**, **Embedded Linux** and **FPGA (Verilog)** architectures.
 
-> 📖 Tüm 132 projenin teknik açıklamaları ve donanım notları için: **[132 Proje Rehberi ve Klasör Şeması](00_docs/proje_semasi_ve_132_proje_rehberi.md)**
+The goal is a total of **132 original hardware/software projects**: **4 Beginner**, **4 Intermediate** and **4 Advanced** projects for each of the **11 development boards** in the lab inventory.
+
+> 📖 Technical descriptions and hardware notes for all 132 projects: **[132 Project Guide and Folder Layout](00_docs/proje_semasi_ve_132_proje_rehberi.md)**
 >
-> 🧠 Projelerin teorik altyapısı: **[embedded-systems-101](https://github.com/yigitardakidiman/embedded-systems-101)**. Rehberdeki her projenin altında ilgili 101 notlarının linkleri var. Çalışma döngüsü: *101 notunu tekrar et → projeyi yap → öğrendiğini 101'e geri yaz.*
+> 🧠 Theory behind the projects: **[embedded-systems-101](https://github.com/yigitardakidiman/embedded-systems-101)**. Each project in the guide links to the related 101 notes. Study loop: *review the 101 note → build the project → write what you learned back into 101.*
 
-> 🤖 Neden kodu agent değil öğrenci yazıyor? → **[Yapay Zeka Devrinde Gömülü Kodu Kendin Yazmak](00_docs/yapay_zeka_devrinde_gomulu_kod.md)**
+> 🤖 Why does the student write the code instead of an agent? → **[Writing Embedded Code Yourself in the Age of AI](00_docs/yapay_zeka_devrinde_gomulu_kod.md)**
+
+> ℹ️ The guides under `00_docs/` and the embedded-systems-101 notes are written in Turkish.
 
 ---
 
-## 📊 Proje İlerleme Matrisi
+## 📊 Project Progress Matrix
 
-> 💡 **Ortak İlerleme Merdiveni (P1..P8):**
-> - **P1:** GPIO (Blink & buton okuma)
-> - **P2:** Harici kesme, `volatile` bayrak ve debounce
-> - **P3:** Donanım timer'ı ve PWM
-> - **P4:** UART konsol + ADC
-> - **P5:** I2C (OLED + sensör) · **P6:** SPI (8x8 matris / IPS) · **P7:** SG90 servo · **P8:** HC-SR04 darbe ölçümü
-> - **P9..P12:** Karta özgü ileri konular ve Rover 4x4 robot projeleri
+> 💡 **Shared Progression Ladder (P1..P8):**
+> - **P1:** GPIO (blink & button input)
+> - **P2:** External interrupt, `volatile` flag and debounce
+> - **P3:** Hardware timer and PWM
+> - **P4:** UART console + ADC
+> - **P5:** I2C (OLED + sensor) · **P6:** SPI (8x8 matrix / IPS) · **P7:** SG90 servo · **P8:** HC-SR04 pulse measurement
+> - **P9..P12:** Board-specific advanced topics and Rover 4x4 robot projects
 
-Laboratuvarda **Dikey (Kart Bazlı) İlerleme Modeli** izlenmektedir. İlk olarak **ESP-WROOM-32** platformunda ESP-IDF ile `P1..P12` projeleri sırasıyla tamamlanacak, ardından sıradaki karta geçilecektir. Tamamlanan projelerin üzerindeki ✅ işaretine tıklayarak ilgili proje klasörüne gidebilirsiniz:
+The lab follows a **vertical (board-by-board) progression model**. Projects `P1..P12` are completed in order on the **ESP-WROOM-32** with ESP-IDF first, then work moves to the next board. Click the ✅ on a completed project to open its folder:
 
-| # | Geliştirme Kartı | Mimari / Çekirdek | P1 | P2 | P3 | P4 | P5 | P6 | P7 | P8 | P9 | P10 | P11 | P12 |
+| # | Development Board | Architecture / Core | P1 | P2 | P3 | P4 | P5 | P6 | P7 | P8 | P9 | P10 | P11 | P12 |
 | :-: | :--- | :--- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
 | **01** | **ESP-WROOM-32** | Dual Xtensa LX6 (240 MHz, Wi-Fi/BLE) | [✅](01_ESP_WROOM_32/01_beginner/01_gpio_blink_and_button/) | [✅](01_ESP_WROOM_32/01_beginner/02_gpio_interrupt_debounce/) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | **02** | **Raspberry Pi Pico 2 W** | RP2350 (Dual Cortex-M33 / RISC-V + PIO) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -40,38 +44,38 @@ Laboratuvarda **Dikey (Kart Bazlı) İlerleme Modeli** izlenmektedir. İlk olara
 
 ---
 
-## 🧰 Laboratuvar Envanteri
+## 🧰 Lab Inventory
 
-| Kategori | Donanım ve Modüller |
+| Category | Hardware and Modules |
 | :--- | :--- |
-| **Ekranlar** | `0.96" 80x160 RGB IPS Ekran` (SPI), `0.91" 128x32 OLED Ekran` (I2C), `8x8 Dot Matris` (SPI – MAX7219) |
-| **Hareket & Mesafe** | `Pololu AltIMU-10 v5` (10-DOF IMU), `MPU6050` (6-DOF IMU), `HC-SR04` (Ultrasonik Mesafe) |
-| **Çevresel Sensörler** | `MLX90614 V1.0` (IR Termometre), `GY-BMP280` (Basınç/Sıcaklık), `BMP180` (Basınç/Sıcaklık) |
-| **Ses & Görüntü** | `MAX4466` (Kazançlı Mikrofon Amfisi), `RPi Camera Multiplexer` |
-| **Güç & Aktüatör** | `SG90 Servo Motor`, `Motor Sürücüsü`, `HW-070` (PWM Kontrolcü), `HW-131` (3.3V/5V Breadboard Güç), `LiPo Şarj Entegresi` |
-| **Robot Platformu** | `Rover 4x4 Arazi Gövde Seti` (4x 6V 250 RPM redüktörlü DC motor, 60 mm tekerlek, ultrasonik braket, 6xAA pil yuvası) |
-| **Pasif & Giriş** | `2x Breadboard`, `4x Buton`, `40x LED` (Kırmızı, Mavi, Sarı, Yeşil), `60x Direnç` (`220Ω`, `330Ω`, `1kΩ`, `10kΩ`, `100kΩ`, `1MΩ`) |
+| **Displays** | `0.96" 80x160 RGB IPS Display` (SPI), `0.91" 128x32 OLED Display` (I2C), `8x8 Dot Matrix` (SPI – MAX7219) |
+| **Motion & Distance** | `Pololu AltIMU-10 v5` (10-DOF IMU), `MPU6050` (6-DOF IMU), `HC-SR04` (Ultrasonic Distance) |
+| **Environmental Sensors** | `MLX90614 V1.0` (IR Thermometer), `GY-BMP280` (Pressure/Temperature), `BMP180` (Pressure/Temperature) |
+| **Audio & Video** | `MAX4466` (Microphone Amplifier with Adjustable Gain), `RPi Camera Multiplexer` |
+| **Power & Actuators** | `SG90 Servo Motor`, `Motor Driver`, `HW-070` (PWM Controller), `HW-131` (3.3V/5V Breadboard Power), `LiPo Charger IC` |
+| **Robot Platform** | `Rover 4x4 Off-Road Chassis Kit` (4x 6V 250 RPM geared DC motors, 60 mm wheels, ultrasonic bracket, 6xAA battery holder) |
+| **Passive & Input** | `2x Breadboard`, `4x Button`, `40x LED` (Red, Blue, Yellow, Green), `60x Resistor` (`220Ω`, `330Ω`, `1kΩ`, `10kΩ`, `100kΩ`, `1MΩ`) |
 
 ---
 
-## 📂 Klasör Yapısı
+## 📂 Folder Structure
 
-Yalnızca üzerinde çalışılan kartın klasörü açılır (`AGENTS.md` kural 6); diğerleri sırası geldiğinde eklenir.
+Only the folder for the board currently being worked on is created (`AGENTS.md` rule 6); the others are added when their turn comes.
 
 ```text
 embedded-systems-lab/
-├── 00_docs/                           # Envanter listesi ve 132 proje rehberi
-├── 01_ESP_WROOM_32/                   # ESP32 projeleri (01_beginner, 02_intermediate, 03_advanced)
-├── 02_RPi_Pico_2_W/                   # Raspberry Pi Pico 2 W (RP2350) projeleri
-├── 03_CRIUS_ATmega2560/               # CRIUS All In One Pro (AVR) projeleri
-├── 04_TI_MSP430G2553/                 # TI MSP-EXP430G2 projeleri
-├── 05_TI_MSP430F5529_LP/              # TI MSP430F5529 LaunchPad projeleri
-├── 06_TI_TM4C123GXL_TivaC/            # TI Tiva C LaunchPad projeleri
-├── 07_ST_NUCLEO_U575ZI_Q/             # STM32U575ZI-Q projeleri
-├── 08_ST_P_NUCLEO_WB55/               # STM32WB55 BLE projeleri
-├── 09_ST_NUCLEO_H723ZG/               # STM32H723ZG (Cortex-M7) projeleri
-├── 10_RPi_Zero_W_Linux/               # Raspberry Pi Zero W Gömülü Linux projeleri
-└── 11_Tang_Nano_9K_FPGA/              # Tang Nano 9K FPGA (Verilog) projeleri
+├── 00_docs/                           # Inventory list and the 132 project guide
+├── 01_ESP_WROOM_32/                   # ESP32 projects (01_beginner, 02_intermediate, 03_advanced)
+├── 02_RPi_Pico_2_W/                   # Raspberry Pi Pico 2 W (RP2350) projects
+├── 03_CRIUS_ATmega2560/               # CRIUS All In One Pro (AVR) projects
+├── 04_TI_MSP430G2553/                 # TI MSP-EXP430G2 projects
+├── 05_TI_MSP430F5529_LP/              # TI MSP430F5529 LaunchPad projects
+├── 06_TI_TM4C123GXL_TivaC/            # TI Tiva C LaunchPad projects
+├── 07_ST_NUCLEO_U575ZI_Q/             # STM32U575ZI-Q projects
+├── 08_ST_P_NUCLEO_WB55/               # STM32WB55 BLE projects
+├── 09_ST_NUCLEO_H723ZG/               # STM32H723ZG (Cortex-M7) projects
+├── 10_RPi_Zero_W_Linux/               # Raspberry Pi Zero W Embedded Linux projects
+└── 11_Tang_Nano_9K_FPGA/              # Tang Nano 9K FPGA (Verilog) projects
 ```
 
-Her proje klasörü `CMakeLists.txt`, `main/` (kaynak kod), `media/` (fotoğraf/video) ve proje bitince doldurulan `README.md` içerir. Ayrıntılar `AGENTS.md` bölüm 4'te.
+Each project folder contains `CMakeLists.txt`, `main/` (source code), `media/` (photos/video) and a `README.md` that is filled in once the project is done. Details are in `AGENTS.md` section 4.
